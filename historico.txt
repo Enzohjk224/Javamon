@@ -1,0 +1,5 @@
+26/11/2026 20:02;Charmander;Ratata;true;28;3
+26/11/2026 20:39;Charmander;Geodude;true;6;5
+26/11/2026 20:40;Pikachu;Pidgey;true;28;3
+26/11/2026 21:01;Charmander;Ratata;true;29;3
+26/11/2026 21:17;Charmander;Eevee;true;18;4
