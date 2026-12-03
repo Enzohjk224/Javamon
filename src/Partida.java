@@ -5,7 +5,6 @@ public record Partida(String data, String jogador, String inimigo,
         return vitoria ? "Vitória" : "Derrota";
     }
 
-    // Formato salvo no arquivo: data;jogador;inimigo;vitoria;vidaRestante;turnos
     public String toLinha() {
         return String.join(";", data, jogador, inimigo,
                 String.valueOf(vitoria), String.valueOf(vidaRestante), String.valueOf(turnos));

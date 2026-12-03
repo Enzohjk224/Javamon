@@ -36,7 +36,6 @@ public class Pokedex {
         return TODOS;
     }
 
-    // Sorteia um inimigo diferente do pokémon do jogador (já devolve uma cópia)
     public static Pokemon sortearInimigo(Pokemon jogador) {
         Pokemon sorteado;
         do {

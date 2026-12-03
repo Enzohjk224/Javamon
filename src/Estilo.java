@@ -19,7 +19,6 @@ public class Estilo {
         return b;
     }
 
-    // Verde, amarelo ou vermelho conforme a vida que sobrou
     public static String corVida(double percentual) {
         if (percentual > 0.5) return "#43b96a";
         if (percentual > 0.2) return "#f2c14e";

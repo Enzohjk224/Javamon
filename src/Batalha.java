@@ -20,7 +20,6 @@ import java.util.Random;
 
 public class Batalha {
 
-    // Quantidade de cenários (fundo1.png + chao1.png, fundo2.png + chao2.png, ...)
     private static final int TOTAL_CENARIOS = 3;
 
     private final Random random = new Random();
@@ -55,20 +54,16 @@ public class Batalha {
         campo.setMinSize(800, 380);
         campo.setMaxSize(800, 380);
 
-        // Sorteia o cenário: fundoN.png combina com chaoN.png
         int cenario = random.nextInt(TOTAL_CENARIOS) + 1;
 
-        // 1) Fundo ocupando o campo inteiro
         ImageView fundo = imagem("/imagens/fundo" + cenario + ".png", 800);
         fundo.setFitHeight(380);
         fundo.setPreserveRatio(false);   // estica para preencher exatamente 800x380
 
-        // 2) Chão: a imagem já tem as duas plataformas, então cobre o campo inteiro
         ImageView chao = imagem("/imagens/chao" + cenario + ".png", 800);
         chao.setFitHeight(380);
         chao.setPreserveRatio(false);
 
-        // 3) Sprites: inimigo de frente (nome.png), aliado de costas (nomeBatalha.png)
         ImageView spriteInimigo = sprite(inimigo, 170, false);
         spriteInimigo.setLayoutX(525);
         spriteInimigo.setLayoutY(45);
@@ -77,7 +72,6 @@ public class Batalha {
         spriteAliado.setLayoutX(80);
         spriteAliado.setLayoutY(160);
 
-        // 4) Caixas de info
         VBox infoInimigo = criarPainel(inimigo, barraInimigo, vidaInimigoTxt);
         infoInimigo.setLayoutX(40);
         infoInimigo.setLayoutY(40);
@@ -99,7 +93,6 @@ public class Batalha {
         log.setStyle("-fx-background-color: white; -fx-border-color: #404040; -fx-border-width: 4;"
                 + "-fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 15; -fx-font-size: 18px;");
 
-        // Botões de ataque: o nome e o dano vêm do próprio Pokémon
         GridPane grade = new GridPane();
         grade.setHgap(8);
         grade.setVgap(8);
@@ -114,7 +107,6 @@ public class Batalha {
             grade.add(botoesAtaque[i], i % 2, i / 2);
         }
 
-        // Botões de fim de batalha (aparecem no lugar dos ataques)
         Button jogarDeNovo = Estilo.botao("Jogar de novo");
         Button menu = Estilo.botao("Menu");
         Button historico = Estilo.botao("Histórico");
@@ -141,7 +133,6 @@ public class Batalha {
         return new Scene(raiz, 800, 600);
     }
 
-    // Carrega qualquer imagem da pasta de recursos (se não achar, fica vazia)
     private ImageView imagem(String caminho, double largura) {
         var stream = getClass().getResourceAsStream(caminho);
         ImageView v = new ImageView();
@@ -154,7 +145,6 @@ public class Batalha {
         return v;
     }
 
-    // deCostas = true usa nomeBatalha.png (aliado); false usa nome.png (inimigo)
     private ImageView sprite(Pokemon p, double largura, boolean deCostas) {
         String arquivo = p.nome().toLowerCase() + (deCostas ? "Batalha" : "") + ".png";
         return imagem("/imagens/" + arquivo, largura);
@@ -181,7 +171,6 @@ public class Batalha {
     private void executarTurno(int indiceAtaque) {
         turnos++;
 
-        // Ataque do jogador
         Ataque meu = aliado.ataques()[indiceAtaque];
         inimigo.receberDano(meu.dano());
         String mensagem = aliado.nome() + " usou " + meu.nome() + "! (-" + meu.dano() + ")";
@@ -193,7 +182,6 @@ public class Batalha {
             return;
         }
 
-        // Contra-ataque do inimigo (ataque sorteado)
         Ataque deles = inimigo.ataques()[random.nextInt(inimigo.ataques().length)];
         aliado.receberDano(deles.dano());
         mensagem += "\n" + inimigo.nome() + " usou " + deles.nome() + "! (-" + deles.dano() + ")";
@@ -221,7 +209,7 @@ public class Batalha {
             b.setDisable(true);
         }
 
-        // Salva a partida no histórico
+        // Salvar a partida
         String data = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
         Historico.salvar(new Partida(data, aliado.nome(), inimigo.nome(), vitoria, aliado.vida(), turnos));
 

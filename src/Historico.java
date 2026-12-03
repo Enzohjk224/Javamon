@@ -23,10 +23,8 @@ import java.util.function.Function;
 
 public class Historico {
 
-    // Salvo na pasta de onde o programa é executado
     private static final Path ARQUIVO = Path.of("historico.txt");
 
-    // ---------- armazenamento ----------
 
     public static List<Partida> carregar() {
         List<Partida> lista = new ArrayList<>();
@@ -39,7 +37,6 @@ public class Historico {
                 try {
                     lista.add(Partida.deLinha(linha));
                 } catch (RuntimeException e) {
-                    // linha corrompida: ignora
                 }
             }
         } catch (IOException e) {
